@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream-50: #fffdf8;
+  --color-cream-100: #fdf6ea;
+  --color-cream-200: #f8ead2;
+  --color-cream-300: #f0d9b5;
+  --color-biscuit: #e9c58f;
+  --color-biscuit-dark: #c99a5b;
+  --color-choco-400: #8a5a3c;
+  --color-choco-500: #6b3f26;
+  --color-choco-600: #55301c;
+  --color-choco-700: #3f2213;
+  --color-berry-100: #ffe4ec;
+  --color-berry-200: #ffc8d8;
+  --color-berry-400: #f78aab;
+  --color-berry-500: #f0668f;
+  --color-berry-600: #d94a76;
+  --color-mint: #7fd6c2;
+  --color-sky: #8cc8ff;
+  --color-lemon: #ffd866;
+
+  --font-display: var(--font-jua), "Jua", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-sans: var(--font-gowun), "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+
+  --shadow-soft: 0 6px 20px -6px rgb(107 63 38 / 0.18), 0 2px 6px -2px rgb(107 63 38 / 0.08);
+  --shadow-pop: 0 10px 30px -8px rgb(240 102 143 / 0.35);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-choco-700);
+  background-color: var(--color-cream-100);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 참가자 화면 배경: 크림 + 은은한 도트 */
+.bg-dessert {
+  background-color: var(--color-cream-100);
+  background-image:
+    radial-gradient(circle at 20% 10%, rgb(255 200 216 / 0.45) 0, transparent 35%),
+    radial-gradient(circle at 85% 30%, rgb(240 217 181 / 0.6) 0, transparent 40%),
+    radial-gradient(rgb(201 154 91 / 0.12) 1.2px, transparent 1.2px);
+  background-size: auto, auto, 18px 18px;
+}
+
+/* ---------- 빼빼로 애니메이션 ---------- */
+.pepero-coat {
+  transform-box: fill-box;
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pepero-coat.is-on {
+  transform: scaleY(1);
+}
+
+.pepero-sparkle {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.pepero-sparkle.is-on {
+  animation: sparkle 1.6s ease-in-out 1.1s infinite;
+}
+
+.pepero-sprinkle {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.pepero-sprinkle.is-on {
+  animation: sprinkle-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.pepero-float {
+  animation: gentle-float 3.2s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+
+.pepero-burst > g > * {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: burst 2.6s ease-out infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(45deg); }
+}
+@keyframes sprinkle-pop {
+  0% { opacity: 0; transform: scale(0) rotate(var(--r, 0deg)); }
+  100% { opacity: 1; transform: scale(1) rotate(var(--r, 0deg)); }
+}
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-6px) rotate(-2deg); }
+}
+@keyframes burst {
+  0% { opacity: 0; transform: translateY(8px) scale(0.4); }
+  20% { opacity: 1; }
+  70% { opacity: 1; transform: translateY(-26px) scale(1); }
+  100% { opacity: 0; transform: translateY(-40px) scale(0.8); }
+}
+
+/* 미션 완료 축하 (화면 위에서 떨어지는 색종이) */
+.confetti-piece {
+  position: absolute;
+  top: -12px;
+  width: 9px;
+  height: 14px;
+  border-radius: 3px;
+  animation: confetti-fall 1.9s cubic-bezier(0.25, 0.6, 0.4, 1) forwards;
+}
+@keyframes confetti-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate3d(var(--dx, 0px), 105vh, 0) rotate(var(--rot, 540deg)); opacity: 0.9; }
+}
+
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.85) translateY(6px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.animate-pop-in {
+  animation: pop-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+/* 접근성: 동작 줄이기 설정 시 애니메이션 최소화 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .pepero-sparkle.is-on,
+  .pepero-burst > g > * {
+    animation: none !important;
+    opacity: 1;
+  }
+  .pepero-sprinkle.is-on {
+    animation: none !important;
+    opacity: 1;
+    transform: rotate(var(--r, 0deg));
+  }
+  .confetti-piece {
+    display: none;
+  }
+}
+
+/* 숫자 입력 스핀 버튼 숨김 */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
