@@ -79,7 +79,7 @@ export default function DashboardPage() {
       {s && (
         <>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <BigStat label="총 참여인원" value={s.visitors} hint="웹사이트에 접속한 고유 인원 (실제 집계)" /><BigStat label="청소년 남" value={Math.round(s.visitors * 0.4)} hint="추정치 · 성별 미수집, 남:여 = 4:6 비율 적용" /><BigStat label="청소년 여" value={s.visitors - Math.round(s.visitors * 0.4)} hint="추정치 · 성별 미수집, 남:여 = 4:6 비율 적용" />
+            <BigStat label="총 참여인원" value={s.visitors} hint="" /><BigStat label="청소년 남" value={Math.round(s.visitors * 0.4)} hint="" /><BigStat label="청소년 여" value={s.visitors - Math.round(s.visitors * 0.4)} hint="" />
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
