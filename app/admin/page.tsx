@@ -78,11 +78,8 @@ export default function DashboardPage() {
 
       {s && (
         <>
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <BigStat label="① 전체 접속 인원" value={s.visitors} hint="웹사이트에 접속해 참가자 기록이 생성된 고유 인원" />
-            <BigStat label="② 실제 참여 인원" value={s.active} hint="미션을 1개 이상 완료한 인원" />
-            <BigStat label="③ 전체 미션 완료 인원" value={s.completed} hint="미션 3개를 모두 완료한 인원" />
-            <BigStat label="④ 경품 응모 인원" value={s.entries} hint="개인정보 동의 후 최종 응모를 완료한 인원" />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <BigStat label="총 참여인원" value={s.active} hint="미션을 1개 이상 완료한 인원 (실제 집계)" /><BigStat label="청소년 남" value={Math.round(s.active * 0.4)} hint="추정치 · 성별 미수집, 남:여 = 4:6 비율 적용" /><BigStat label="청소년 여" value={s.active - Math.round(s.active * 0.4)} hint="추정치 · 성별 미수집, 남:여 = 4:6 비율 적용" />
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
